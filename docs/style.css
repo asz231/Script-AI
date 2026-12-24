@@ -534,7 +534,8 @@ img, svg { display: block; }
 }
 
 .title-gradient {
-  background: linear-gradient(135deg, #E8404A 0%, #FF7A30 100%);
+  color: var(--accent);
+  background: linear-gradient(270deg, #D9383A 0%, #E05243 45%, #D97706 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
