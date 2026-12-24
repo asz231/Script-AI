@@ -599,7 +599,8 @@ function renderCurrentChatMessages() {
     messagesContainer.appendChild(row);
   });
 
-  messagesContainer.scrollTop = messagesContainer.scrollHeight;
+  const streamWrapper = messagesContainer.closest('.chat-stream-wrapper') || messagesContainer;
+  streamWrapper.scrollTop = streamWrapper.scrollHeight;
 }
 
 function formatMessageContent(rawText) {
@@ -928,7 +929,8 @@ async function handleSendMessage() {
     </div>
   `;
   messagesContainer.appendChild(typingIndicator);
-  messagesContainer.scrollTop = messagesContainer.scrollHeight;
+  const streamWrapper = messagesContainer.closest('.chat-stream-wrapper') || messagesContainer;
+  streamWrapper.scrollTop = streamWrapper.scrollHeight;
 
   if (sendBtn) sendBtn.disabled = true;
 
