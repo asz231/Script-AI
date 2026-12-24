@@ -2723,7 +2723,9 @@ img, svg { display: block; }
 .chat-workspace-layout {
   display: flex;
   flex: 1;
+  min-height: 0;
   height: calc(100vh - 60px);
+  height: calc(100dvh - 60px);
   overflow: hidden;
   background: var(--bg-base);
 }
@@ -2945,6 +2947,7 @@ img, svg { display: block; }
    ========================================================================== */
 .chat-main-area {
   flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -2955,6 +2958,7 @@ img, svg { display: block; }
 
 .chat-stream-wrapper {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   scroll-behavior: smooth;
   display: flex;
@@ -3622,20 +3626,29 @@ img, svg { display: block; }
   .chat-sidebar {
     top: 54px;
   }
+  .chat-workspace-layout {
+    height: calc(100vh - 54px);
+    height: calc(100dvh - 54px);
+  }
   .workspace-nav-container {
-    padding: 0 8px;
-    gap: 6px;
+    padding: 0 10px;
+    gap: 8px;
   }
 
-  /* Hide brand text & creator pill on mobile, keep clean logo icon + back button */
+  /* Keep logo + brand name clean; hide creator pill & center title pill on mobile */
   .workspace-brand-group {
-    gap: 6px;
+    gap: 8px;
     flex-shrink: 0;
   }
-  .workspace-brand-group .brand-name,
+  .workspace-brand-group .brand-name {
+    display: inline;
+    font-size: 1.05rem;
+    white-space: nowrap;
+  }
   .workspace-brand-group .workspace-creator-badge,
   .site-header .workspace-creator-badge,
-  .brand-creator-badge {
+  .brand-creator-badge,
+  .workspace-center-title {
     display: none;
   }
   .brand-logo {
@@ -3715,8 +3728,10 @@ img, svg { display: block; }
     display: none;
   }
 
-  /* Quick Suggestion Chips: never wrap or compress icons */
+  /* Quick Suggestion Chips: natural RTL order, never wrap or compress */
   .chat-quick-chips {
+    flex-direction: row;
+    justify-content: flex-start;
     gap: 6px;
     margin-bottom: 8px;
     -webkit-overflow-scrolling: touch;
@@ -3770,7 +3785,7 @@ img, svg { display: block; }
 
   /* Input Dock on Mobile */
   .chat-input-wrapper {
-    padding: 0 10px 12px;
+    padding: 0 10px max(12px, env(safe-area-inset-bottom));
   }
   .chat-input-box {
     padding: 6px 12px 6px 6px;
@@ -3786,33 +3801,30 @@ img, svg { display: block; }
     flex-shrink: 0;
   }
 
-  /* Welcome Screen on Mobile */
+  /* Welcome Screen on Mobile — Clean, Minimal, Fully Visible */
   .chat-welcome-state {
-    padding: 24px 16px 20px;
-    border-radius: 18px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 18px 12px 10px;
+    border-radius: 0;
+    margin: auto 0;
+  }
+  .welcome-badge {
+    display: none;
   }
   .welcome-title {
-    font-size: 1.25rem;
+    font-size: 1.28rem;
+    margin-bottom: 8px;
   }
   .welcome-desc {
-    font-size: 0.82rem;
-    margin-bottom: 18px;
+    font-size: 0.84rem;
+    line-height: 1.65;
+    margin-bottom: 0;
+    max-width: 320px;
   }
-  .quick-prompt-card {
-    padding: 10px 12px;
-    gap: 10px;
-  }
-  .qp-icon-wrap {
-    width: 32px;
-    height: 32px;
-    font-size: 1rem;
-    flex-shrink: 0;
-  }
-  .qp-title {
-    font-size: 0.8rem;
-  }
-  .qp-sub {
-    font-size: 0.68rem;
+  .welcome-quick-actions {
+    display: none;
   }
 
   /* Landing Page (index.html) Mobile Styles */
@@ -3869,15 +3881,12 @@ img, svg { display: block; }
 
 /* Smallest Screens (iPhone SE / <= 400px) */
 @media (max-width: 400px) {
-  .workspace-center-title {
-    max-width: 96px;
-  }
-  .chat-current-title-header {
-    max-width: 46px;
-  }
   .workspace-nav-container {
-    padding: 0 6px;
-    gap: 4px;
+    padding: 0 8px;
+    gap: 6px;
+  }
+  .workspace-brand-group .brand-name {
+    font-size: 0.96rem;
   }
   .back-btn,
   .brand-logo .brand-icon {
@@ -3898,6 +3907,12 @@ img, svg { display: block; }
   .nav-cta-btn {
     padding: 6px 10px;
     font-size: 0.74rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .workspace-brand-group .brand-name {
+    display: none;
   }
 }
 
