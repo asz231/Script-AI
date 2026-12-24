@@ -535,10 +535,6 @@ img, svg { display: block; }
 
 .title-gradient {
   color: var(--accent);
-  background: linear-gradient(270deg, #D9383A 0%, #E05243 45%, #D97706 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
   display: block;
 }
 
@@ -2559,6 +2555,7 @@ img, svg { display: block; }
 /* Full Viewport App Mode */
 .workspace-body.chat-mode {
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -3588,6 +3585,11 @@ img, svg { display: block; }
    RESPONSIVE MOBILE STYLES (No Overlapping Icons, Optimized Touch UX)
    ========================================================================== */
 @media (max-width: 860px) {
+  .workspace-brand-group .workspace-creator-badge,
+  .site-header .workspace-creator-badge,
+  .brand-creator-badge {
+    display: none;
+  }
   .header-action-btn.sidebar-toggle-btn {
     display: inline-flex;
   }
@@ -3617,18 +3619,29 @@ img, svg { display: block; }
   .workspace-header {
     height: 54px;
   }
+  .chat-sidebar {
+    top: 54px;
+  }
   .workspace-nav-container {
     padding: 0 8px;
     gap: 6px;
   }
 
-  /* Hide brand text on mobile, keep clean logo icon + back button */
+  /* Hide brand text & creator pill on mobile, keep clean logo icon + back button */
   .workspace-brand-group {
     gap: 6px;
     flex-shrink: 0;
   }
-  .workspace-brand-group .brand-name {
+  .workspace-brand-group .brand-name,
+  .workspace-brand-group .workspace-creator-badge,
+  .site-header .workspace-creator-badge,
+  .brand-creator-badge {
     display: none;
+  }
+  .brand-logo {
+    gap: 8px;
+    flex-shrink: 0;
+    min-width: 0;
   }
   .back-btn {
     width: 32px;
@@ -3636,9 +3649,13 @@ img, svg { display: block; }
     flex-shrink: 0;
   }
   .brand-logo .brand-icon {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     flex-shrink: 0;
+  }
+  .brand-icon svg {
+    width: 100%;
+    height: 100%;
   }
 
   /* Center title badge: neat, compact, never wraps or collides */
@@ -3681,11 +3698,18 @@ img, svg { display: block; }
     flex-shrink: 0;
     border-radius: 8px;
   }
-  .ws-status-indicator {
-    padding: 0 6px;
+  .ws-status-indicator,
+  #ws-status-indicator {
+    padding: 0 4px;
+    width: 26px;
     height: 32px;
     gap: 0;
+    justify-content: center;
+    flex-shrink: 0;
     cursor: pointer;
+  }
+  .ws-status-indicator .status-dot {
+    flex-shrink: 0;
   }
   .ws-status-indicator .status-text {
     display: none;
@@ -3792,23 +3816,37 @@ img, svg { display: block; }
   }
 
   /* Landing Page (index.html) Mobile Styles */
-  .nav-container {
-    padding: 0 14px;
-    gap: 10px;
+  .nav-container,
+  .site-header .nav-container {
+    padding: 0 12px;
+    gap: 8px;
+    justify-content: space-between;
   }
   .main-nav {
     display: none;
   }
-  .brand-name {
-    font-size: 1.15rem;
+  .brand-name,
+  .site-header .brand-name {
+    font-size: 1.05rem;
+    white-space: nowrap;
   }
   .brand-icon {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
   }
   .nav-cta-btn {
-    padding: 7px 14px;
-    font-size: 0.82rem;
+    padding: 7px 12px;
+    font-size: 0.78rem;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .scroll-indicator {
+    display: none;
+  }
+  .chat-input-caption {
+    font-size: 0.66rem;
+    line-height: 1.5;
   }
   .hero-section {
     padding: calc(var(--header-h) + 16px) 16px 48px;
@@ -3832,18 +3870,34 @@ img, svg { display: block; }
 /* Smallest Screens (iPhone SE / <= 400px) */
 @media (max-width: 400px) {
   .workspace-center-title {
-    max-width: 100px;
+    max-width: 96px;
   }
   .chat-current-title-header {
-    max-width: 50px;
+    max-width: 46px;
   }
   .workspace-nav-container {
     padding: 0 6px;
-    gap: 3px;
+    gap: 4px;
+  }
+  .back-btn,
+  .brand-logo .brand-icon {
+    width: 28px;
+    height: 28px;
   }
   .header-action-btn {
-    width: 30px;
-    height: 30px;
+    width: 28px;
+    height: 28px;
+  }
+  #ws-status-indicator {
+    width: 22px;
+    padding: 0 2px;
+  }
+  .site-header .brand-name {
+    font-size: 0.98rem;
+  }
+  .nav-cta-btn {
+    padding: 6px 10px;
+    font-size: 0.74rem;
   }
 }
 
@@ -4015,10 +4069,22 @@ img, svg { display: block; }
 }
 
 @media (max-width: 768px) {
+  #ws-status-indicator {
+    padding: 0 4px;
+    width: 26px;
+    height: 32px;
+  }
   .modal-box {
     max-width: 100%;
   }
   .modal-header { padding: 14px 16px 12px; }
   .modal-body   { padding: 14px 16px 10px; }
   .modal-footer { padding: 12px 16px 16px; }
+}
+
+@media (max-width: 400px) {
+  #ws-status-indicator {
+    width: 22px;
+    padding: 0 2px;
+  }
 }
