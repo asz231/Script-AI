@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "script-ai",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-26",
+  "account_id": "14b814a3381511edfc9fb5bf74caa4ab",
+  "observability": {
+    "enabled": true
+  }
+}
