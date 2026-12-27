@@ -845,6 +845,10 @@ async function handleSendMessage() {
   const rawMessage = textarea.value.trim();
   if (!rawMessage) return;
 
+  if (typeof trackEvent === 'function') {
+    trackEvent('chat_message_sent', { message_length: rawMessage.length });
+  }
+
   let session = getCurrentSession();
   if (!session) {
     session = createNewSession();

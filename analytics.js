@@ -128,8 +128,13 @@ function trackEvent(eventName, metadata = {}) {
     localStorage.setItem('scriptai_events', JSON.stringify(stored));
   } catch {}
 
-  // TODO: In production, send to your analytics endpoint:
-  // fetch('/api/analytics', { method: 'POST', body: JSON.stringify(event), headers: {'Content-Type': 'application/json'} })
+  // Send aggregate events to Umami when its privacy-friendly tracker is loaded.
+  // Do not send message text or other personally identifying content.
+  try {
+    if (window.umami && typeof window.umami.track === 'function') {
+      window.umami.track(eventName, metadata);
+    }
+  } catch {}
 
   return event;
 }
