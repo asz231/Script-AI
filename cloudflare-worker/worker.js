@@ -11,6 +11,7 @@
 
 const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 const DEFAULT_ALLOWED_ORIGIN = "https://asz231.github.io";
+const CLOUDFLARE_PAGES_ORIGIN = "https://script-ai-pages.pages.dev";
 const MAX_TOOL_STEPS = 6;
 const MAX_HISTORY_MESSAGES = 200;
 
@@ -33,9 +34,17 @@ const TAVILY_TOOL_DECLARATION = {
 
 function getCorsHeaders(request, env) {
   const origin = request.headers.get("Origin") || "";
-  const allowedOrigin = env.ALLOWED_ORIGIN || DEFAULT_ALLOWED_ORIGIN;
+  const allowedOrigins = (env.ALLOWED_ORIGINS || [
+    env.ALLOWED_ORIGIN,
+    DEFAULT_ALLOWED_ORIGIN,
+    CLOUDFLARE_PAGES_ORIGIN
+  ].filter(Boolean).join(","))
+    .split(",")
+    .map(value => value.trim())
+    .filter(Boolean);
+  const allowedOrigin = allowedOrigins[0] || DEFAULT_ALLOWED_ORIGIN;
   const allow =
-    origin === allowedOrigin ||
+    allowedOrigins.includes(origin) ||
     origin.startsWith("http://localhost:") ||
     origin.startsWith("http://127.0.0.1:")
       ? origin
